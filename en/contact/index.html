@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Support | Favee</title>
+  <meta name="description" content="Contact Favee support for help with the app, purchases, login, bugs, or personal information. You do not need to log in to the app to contact us.">
+  <link rel="canonical" href="https://favee.app/en/contact/">
+  <link rel="alternate" hreflang="ja" href="https://favee.app/contact/">
+  <link rel="alternate" hreflang="en" href="https://favee.app/en/contact/">
+  <link rel="icon" href="/assets/favee-icon.png">
+  <link rel="stylesheet" href="/assets/legal-en.css">
+  <style>
+    .favee-support{max-width:760px;margin:0 auto}
+    .favee-support h1{margin:0 0 24px}
+    .favee-support p{margin:0 0 24px}
+    .favee-support .business-contact{padding:20px;margin-bottom:32px;background:#f5f7f6;border:1px solid #ccd7d1;border-radius:6px}
+    .business-contact h2{font-size:1.125rem;margin:0 0 8px}
+    .favee-support .business-contact p{margin:0}
+    .favee-support form{display:grid;gap:22px}
+    .favee-support label{display:grid;gap:8px;line-height:1.7}
+    .favee-support .required{font-size:.875rem;font-weight:400;color:#555}
+    .favee-support input:not([type=checkbox]),.favee-support textarea,.favee-support select{width:100%;min-width:0;border:1px solid #71877e;background:#fff;color:#152c24;border-radius:6px;padding:12px;font:inherit;font-size:1rem}
+    .favee-support input:focus,.favee-support textarea:focus,.favee-support select:focus,.favee-support button:focus-visible{outline:2px solid #286d52;outline-offset:2px}
+    .favee-support .favee-consent{display:flex;align-items:flex-start;gap:12px}
+    .favee-consent input{margin-top:6px;flex-shrink:0;width:18px;height:18px}
+    .favee-consent span{font-size:.875rem}
+    .favee-support button{padding:14px 24px;border:0;border-radius:6px;background:#205a45;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+    .favee-support button:disabled{opacity:.55;cursor:default}
+    .favee-support a{color:#145e42;text-decoration:underline;text-underline-offset:3px}
+    .favee-support .favee-hint{font-size:.875rem;margin:0}
+    .favee-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+    #favee-support-verification{min-width:0;overflow-x:auto}
+    #favee-support-status{min-height:28px;margin:0}
+    .favee-support textarea{resize:vertical}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a href="/en/" aria-label="Favee home"><img src="/assets/favee-logo-black.png" alt="Favee"></a>
+    <nav aria-label="Language and home">
+      <a href="/en/">Home</a>
+      <a href="/contact/" lang="ja">日本語</a>
+      <span aria-current="page">English</span>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="favee-support" aria-labelledby="support-title">
+      <h1 id="support-title">Contact Favee Support</h1>
+      <p>Use this form for help with the Favee app, including how to use it, purchases, login, bugs, and personal information. You can contact us even if you cannot log in to the app.</p>
+      <aside class="business-contact" aria-labelledby="business-contact-title">
+        <h2 id="business-contact-title">Business inquiries</h2>
+        <p>For business partnerships or sales proposals, please use the <a href="https://shimafuji.com/contact/">Company contact form (Japanese)</a>. The form below is for Favee app support.</p>
+      </aside>
+      <noscript><p class="note">Please enable JavaScript in your browser to complete the form’s security checks and send your inquiry.</p></noscript>
+      <form id="favee-support-form" novalidate>
+        <label for="support-name">
+          <span>Name <span class="required">(required)</span></span>
+          <input id="support-name" name="name" autocomplete="name" required maxlength="100">
+        </label>
+        <label for="support-email">
+          <span>Email address for our reply <span class="required">(required)</span></span>
+          <input id="support-email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </label>
+        <label for="support-category">
+          <span>Inquiry type</span>
+          <select id="support-category" name="category">
+            <option value="アプリの使い方">Using the app</option>
+            <option value="不具合の報告">Report a bug</option>
+            <option value="購入・課金について">Purchases and billing</option>
+            <option value="アカウントについて">Account</option>
+            <option value="個人情報について">Personal information</option>
+            <option value="その他">Other</option>
+          </select>
+        </label>
+        <label for="support-message">
+          <span>Your message <span class="required">(required)</span></span>
+          <textarea id="support-message" name="message" required rows="8" maxlength="5000" aria-describedby="support-message-hint"></textarea>
+        </label>
+        <div class="favee-trap" aria-hidden="true"><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
+        <p class="favee-hint" id="support-message-hint">For bug reports, please include your device, operating system, and app version. Do not include passwords or payment card numbers.</p>
+        <label class="favee-consent">
+          <input name="consent" type="checkbox" required>
+          <span>I have read the <a href="/en/privacy/">Privacy Policy</a> and agree to the use of the information I provide to respond to my inquiry and contact me. <span class="required">(required)</span></span>
+        </label>
+        <button type="submit" disabled>Preparing to send…</button>
+        <p id="favee-support-status" role="status" aria-live="polite">Preparing the form.</p>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Policy and support links">
+      <a href="https://shimafuji.com/company/">Company (Japanese)</a>
+      <a href="/en/terms/">Terms of Service</a>
+      <a href="/en/privacy/">Privacy Policy</a>
+      <a href="/en/trade-law/">Commercial Transactions Disclosure</a>
+      <a href="/en/payment-law/">Payment Services Act Disclosure</a>
+      <a href="/csae/">CSAE Policy (Japanese)</a>
+      <a href="/en/contact/">Support</a>
+    </nav>
+    <p>© 2026 ShimaFuji Inc.</p>
+  </footer>
+  <script src="/assets/favee-support.js?v=c33bafd0e7" defer></script>
+</body>
+</html>
