@@ -51,18 +51,34 @@
   </aside>
   <form id="favee-support-form" novalidate>
     <label>お名前 <span>必須</span><input name="name" autocomplete="name" required maxlength="100"></label>
-    <label>返信先メールアドレス <span>必須</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label for="support-email">返信先メールアドレス <span>必須</span><input id="support-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" required maxlength="254"></label>
+    <div class="favee-field">
+      <label for="support-email-confirm">返信先メールアドレス（確認） <span>必須</span><input id="support-email-confirm" name="emailConfirm" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" required maxlength="254" aria-describedby="support-email-confirm-error"></label>
+      <p id="support-email-confirm-error" class="favee-error" hidden aria-live="polite"></p>
+    </div>
     <label>お問い合わせの種類<select name="category"><option>アプリの使い方</option><option>不具合の報告</option><option>購入・課金について</option><option>アカウントについて</option><option>個人情報について</option><option>その他</option></select></label>
-    <label>お問い合わせ内容 <span>必須</span><textarea name="message" required rows="8" maxlength="5000"></textarea></label>
+    <fieldset id="support-device-details" class="favee-device-info" aria-describedby="support-device-hint" hidden disabled>
+      <legend>端末・アプリの情報 <span>任意</span></legend>
+      <div class="favee-device-fields">
+        <p class="favee-hint" id="support-device-hint">分かる範囲でご記入ください。原因の確認が早くなります</p>
+        <label for="support-device-model">端末の機種名 <span>任意</span><input id="support-device-model" name="deviceModel" maxlength="100" placeholder="例：iPhone16"></label>
+        <label for="support-os-version">OSのバージョン <span>任意</span><input id="support-os-version" name="osVersion" maxlength="60" placeholder="例：iOS26.1"></label>
+        <label for="support-app-version">Faveeアプリのバージョン <span>任意</span><input id="support-app-version" name="appVersion" maxlength="60" placeholder="例：2.0.9"></label>
+      </div>
+    </fieldset>
+    <div class="favee-field">
+      <label for="support-message">お問い合わせ内容 <span>必須</span><textarea id="support-message" name="message" required rows="8" maxlength="5000" aria-describedby="support-message-hint support-message-error"></textarea></label>
+      <p id="support-message-error" class="favee-error" hidden aria-live="polite"></p>
+    </div>
     <div class="favee-trap" aria-hidden="true"><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
-    <p class="favee-hint">不具合については、端末・OS・アプリのバージョンもお知らせください。パスワードやカード番号は入力しないでください。</p>
+    <p class="favee-hint" id="support-message-hint">お問い合わせ内容と端末・アプリ情報は、合わせて5,000文字以内でご記入ください。パスワードやカード番号は入力しないでください。</p>
     <label class="favee-consent"><input name="consent" type="checkbox" required><span><a href="/privacy/">プライバシーポリシー</a>を確認し、お問い合わせへの回答・連絡のために入力内容を利用することに同意します。</span></label>
     <button type="submit" disabled>送信の準備中です</button>
     <p id="favee-support-status" role="status" aria-live="polite">送信の準備をしています。</p>
   </form>
 </section>
-<style>.favee-support{max-width:760px;margin:0 auto;padding:24px 0}.favee-support h1{font-size:30px;line-height:1.5;margin:0 0 24px;font-weight:700}.favee-support p{line-height:1.9;margin:0 0 24px}.favee-support form{display:grid;gap:22px}.favee-support label{display:grid;gap:8px;line-height:1.7}.favee-support label>span{font-size:14px}.favee-support input:not([type=checkbox]),.favee-support textarea,.favee-support select{box-sizing:border-box;width:100%;border:1px solid #71877e;background:#fff;color:#152c24;border-radius:6px;padding:12px;font:inherit}.favee-support input:focus,.favee-support textarea:focus,.favee-support select:focus{outline:2px solid #286d52;outline-offset:2px}.favee-support .favee-consent{display:flex;align-items:flex-start;gap:12px}.favee-consent input{margin-top:6px;flex-shrink:0;width:18px;height:18px}.favee-support button{padding:14px 24px;border:0;border-radius:6px;background:#205a45;color:#fff;font:inherit;font-weight:700;cursor:pointer}.favee-support button:disabled{opacity:.55;cursor:default}.favee-support a{color:#145e42;text-decoration:underline;text-underline-offset:3px}.favee-support .favee-hint{font-size:14px;margin:0}.favee-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}#favee-support-status{min-height:28px;margin:0}.favee-support textarea{resize:vertical}@media(max-width:640px){.favee-support h1{font-size:26px}}</style>
-<script src="/assets/favee-support.js?v=c33bafd0e7" defer></script>
+<style>.favee-support{max-width:760px;margin:0 auto;padding:24px 0}.favee-support h1{font-size:30px;line-height:1.5;margin:0 0 24px;font-weight:700}.favee-support p{line-height:1.9;margin:0 0 24px}.favee-support form{display:grid;gap:22px}.favee-support label{display:grid;gap:8px;line-height:1.7}.favee-support label>span{font-size:14px}.favee-support input:not([type=checkbox]),.favee-support textarea,.favee-support select{box-sizing:border-box;width:100%;min-width:0;border:1px solid #71877e;background:#fff;color:#152c24;border-radius:6px;padding:12px;font:inherit}.favee-support input:focus,.favee-support textarea:focus,.favee-support select:focus{outline:2px solid #286d52;outline-offset:2px}.favee-support .favee-consent{display:flex;align-items:flex-start;gap:12px}.favee-consent input{margin-top:6px;flex-shrink:0;width:18px;height:18px}.favee-support button{padding:14px 24px;border:0;border-radius:6px;background:#205a45;color:#fff;font:inherit;font-weight:700;cursor:pointer}.favee-support button:disabled{opacity:.55;cursor:default}.favee-support a{color:#145e42;text-decoration:underline;text-underline-offset:3px}.favee-support .favee-hint{font-size:14px;margin:0}.favee-support .favee-device-info{min-width:0;margin:0;padding:20px;border:1px solid #ccd7d1;border-radius:6px}.favee-device-info legend{padding:0 6px;font-weight:700}.favee-device-info legend>span{font-size:14px;font-weight:400}.favee-device-fields{display:grid;gap:18px}.favee-support .favee-error{margin:8px 0 0;color:#b42318;font-size:14px}.favee-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}#favee-support-status{min-height:28px;margin:0}.favee-support textarea{resize:vertical}@media(max-width:640px){.favee-support h1{font-size:26px}}</style>
+<script src="/assets/favee-support.js?v=1caa66a663" defer></script>
 </div></div></main>
 
     <!-- Footer -->
