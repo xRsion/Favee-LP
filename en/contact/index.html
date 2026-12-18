@@ -19,7 +19,7 @@
     .favee-support .business-contact p{margin:0}
     .favee-support form{display:grid;gap:22px}
     .favee-support label{display:grid;gap:8px;line-height:1.7}
-    .favee-support .required{font-size:.875rem;font-weight:400;color:#555}
+    .favee-support .required,.favee-support .optional{font-size:.875rem;font-weight:400;color:#555}
     .favee-support input:not([type=checkbox]),.favee-support textarea,.favee-support select{width:100%;min-width:0;border:1px solid #71877e;background:#fff;color:#152c24;border-radius:6px;padding:12px;font:inherit;font-size:1rem}
     .favee-support input:focus,.favee-support textarea:focus,.favee-support select:focus,.favee-support button:focus-visible{outline:2px solid #286d52;outline-offset:2px}
     .favee-support .favee-consent{display:flex;align-items:flex-start;gap:12px}
@@ -29,6 +29,10 @@
     .favee-support button:disabled{opacity:.55;cursor:default}
     .favee-support a{color:#145e42;text-decoration:underline;text-underline-offset:3px}
     .favee-support .favee-hint{font-size:.875rem;margin:0}
+    .favee-support .favee-device-info{min-width:0;margin:0;padding:20px;border:1px solid #ccd7d1;border-radius:6px}
+    .favee-device-info legend{padding:0 6px;font-weight:700}
+    .favee-device-fields{display:grid;gap:18px}
+    .favee-support .favee-error{margin:8px 0 0;color:#b42318;font-size:.875rem}
     .favee-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
     #favee-support-verification{min-width:0;overflow-x:auto}
     #favee-support-status{min-height:28px;margin:0}
@@ -61,8 +65,15 @@
         </label>
         <label for="support-email">
           <span>Email address for our reply <span class="required">(required)</span></span>
-          <input id="support-email" name="email" type="email" autocomplete="email" required maxlength="254">
+          <input id="support-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email" required maxlength="254">
         </label>
+        <div class="favee-field">
+          <label for="support-email-confirm">
+            <span>Confirm your email address <span class="required">(required)</span></span>
+            <input id="support-email-confirm" name="emailConfirm" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" required maxlength="254" aria-describedby="support-email-confirm-error">
+          </label>
+          <p id="support-email-confirm-error" class="favee-error" hidden aria-live="polite"></p>
+        </div>
         <label for="support-category">
           <span>Inquiry type</span>
           <select id="support-category" name="category">
@@ -74,12 +85,33 @@
             <option value="その他">Other</option>
           </select>
         </label>
-        <label for="support-message">
-          <span>Your message <span class="required">(required)</span></span>
-          <textarea id="support-message" name="message" required rows="8" maxlength="5000" aria-describedby="support-message-hint"></textarea>
-        </label>
+        <fieldset id="support-device-details" class="favee-device-info" aria-describedby="support-device-hint" hidden disabled>
+          <legend>Device and app information <span class="optional">(optional)</span></legend>
+          <div class="favee-device-fields">
+            <p class="favee-hint" id="support-device-hint">Please provide what you know. These details help us identify the cause more quickly.</p>
+            <label for="support-device-model">
+              <span>Device model <span class="optional">(optional)</span></span>
+              <input id="support-device-model" name="deviceModel" maxlength="100" placeholder="e.g. iPhone 16">
+            </label>
+            <label for="support-os-version">
+              <span>Operating system version <span class="optional">(optional)</span></span>
+              <input id="support-os-version" name="osVersion" maxlength="60" placeholder="e.g. iOS 26.1">
+            </label>
+            <label for="support-app-version">
+              <span>Favee app version <span class="optional">(optional)</span></span>
+              <input id="support-app-version" name="appVersion" maxlength="60" placeholder="e.g. 2.0.9">
+            </label>
+          </div>
+        </fieldset>
+        <div class="favee-field">
+          <label for="support-message">
+            <span>Your message <span class="required">(required)</span></span>
+            <textarea id="support-message" name="message" required rows="8" maxlength="5000" aria-describedby="support-message-hint support-message-error"></textarea>
+          </label>
+          <p id="support-message-error" class="favee-error" hidden aria-live="polite"></p>
+        </div>
         <div class="favee-trap" aria-hidden="true"><label>Website<input name="website" autocomplete="off" tabindex="-1"></label></div>
-        <p class="favee-hint" id="support-message-hint">For bug reports, please include your device, operating system, and app version. Do not include passwords or payment card numbers.</p>
+        <p class="favee-hint" id="support-message-hint">Keep your message and device/app information within 5,000 characters in total. Do not include passwords or payment card numbers.</p>
         <label class="favee-consent">
           <input name="consent" type="checkbox" required>
           <span>I have read the <a href="/en/privacy/">Privacy Policy</a> and agree to the use of the information I provide to respond to my inquiry and contact me. <span class="required">(required)</span></span>
@@ -101,6 +133,6 @@
     </nav>
     <p>© 2026 ShimaFuji Inc.</p>
   </footer>
-  <script src="/assets/favee-support.js?v=c33bafd0e7" defer></script>
+  <script src="/assets/favee-support.js?v=1caa66a663" defer></script>
 </body>
 </html>
