@@ -24,6 +24,10 @@
       ambiguous: "受付状況を確認できませんでした。重複を避けるため、この画面からは再送しません。しばらくたっても連絡がない場合は、時間をおいて改めてお問い合わせください。",
       invalidOrNetwork: "入力内容と通信状況をご確認ください。内容は保持されています。「再接続する」を押してから再度お試しください。",
       networkInterrupted: "通信が途切れ、受付状況を確認できませんでした。重複を避けるため、この画面からは再送しません。",
+      emailConfirmationRequired: "確認用のメールアドレスを入力してください。",
+      emailInvalid: "正しい形式のメールアドレスを入力してください。",
+      emailMismatch: "メールアドレスが一致しません。2つの入力内容をご確認ください。",
+      messageTooLong: "お問い合わせ内容と端末情報が5,000文字を超えています。内容を短くしてから送信してください。",
     },
     en: {
       retryVerification: "Retry verification",
@@ -43,6 +47,10 @@
       ambiguous: "We could not confirm whether your inquiry was received. To avoid duplicates, this page will not send it again. If you do not hear from us after some time, please submit a new inquiry later.",
       invalidOrNetwork: "Please check your entries and connection. Your entries have been kept. Select “Reconnect” before trying again.",
       networkInterrupted: "The connection was interrupted, so we could not confirm whether your inquiry was received. To avoid duplicates, this page will not send it again.",
+      emailConfirmationRequired: "Please enter your email address again.",
+      emailInvalid: "Please enter a valid email address.",
+      emailMismatch: "The email addresses do not match. Please check both entries.",
+      messageTooLong: "Your message and device details exceed 5,000 characters. Please shorten them before sending.",
     }
   }[language];
   function localizeValidity() {
@@ -50,24 +58,90 @@
     const requiredMessages = {
       name: 'Please enter your name.',
       email: 'Please enter your email address.',
+      emailConfirm: messages.emailConfirmationRequired,
       message: 'Please enter your message.',
       consent: 'Please agree to the use of your information before sending.'
     };
     for (const [name, message] of Object.entries(requiredMessages)) {
       const field = form.elements.namedItem(name);
+      if (!field) continue;
       field.setCustomValidity('');
       if (field.validity.valueMissing) field.setCustomValidity(message);
       else if (field.validity.typeMismatch) field.setCustomValidity('Please enter a valid email address.');
       else if (field.validity.tooLong) field.setCustomValidity(`Please use no more than ${field.maxLength} characters.`);
     }
   }
-  if (language === 'en') {
-    const clearValidity = event => {
-      if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
-    };
-    form.addEventListener('input', clearValidity);
-    form.addEventListener('change', clearValidity);
+  const details = document.getElementById('support-device-details');
+  const emailConfirmation = form.elements.namedItem('emailConfirm');
+  const messageField = form.elements.namedItem('message');
+  const emailError = document.getElementById('support-email-confirm-error');
+  const messageError = document.getElementById('support-message-error');
+  const deviceFields = [['deviceModel', '端末'], ['osVersion', 'OS'], ['appVersion', 'アプリの版']];
+  function setFieldError(field, output, error) {
+    if (field) {
+      field.setCustomValidity(error);
+      if (error) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    }
+    if (output) {
+      output.textContent = error;
+      output.hidden = !error;
+    }
   }
+  function updateDetailsVisibility() {
+    if (!details) return;
+    const isBugReport = form.elements.namedItem('category').value === '不具合の報告';
+    details.hidden = !isBugReport;
+    details.disabled = !isBugReport;
+    for (const [name] of deviceFields) {
+      const field = form.elements.namedItem(name);
+      if (field) field.setCustomValidity('');
+    }
+  }
+  function buildMessage(values) {
+    const original = String(values.get('message') || '');
+    if (values.get('category') !== '不具合の報告') return original;
+    const lines = deviceFields.map(([name, label]) => `${label}：${String(values.get(name) || '').trim() || '未記入'}`);
+    return `${original}\n\n【端末・アプリ情報】\n${lines.join('\n')}`;
+  }
+  function validateDetails(values, message) {
+    if (emailConfirmation) {
+      const email = String(values.get('email') || '').trim();
+      const confirmation = String(values.get('emailConfirm') || '').trim();
+      const error = !confirmation ? messages.emailConfirmationRequired
+        : emailConfirmation.validity.typeMismatch ? messages.emailInvalid
+        : email !== confirmation ? messages.emailMismatch : '';
+      if (error) setFieldError(emailConfirmation, emailError, error);
+    }
+    if (values.get('category') === '不具合の報告') {
+      for (const [name] of deviceFields) {
+        const field = form.elements.namedItem(name);
+        if (field && field.value.length > field.maxLength) {
+          field.setCustomValidity(language === 'en'
+            ? `Please use no more than ${field.maxLength} characters.`
+            : `${field.maxLength}文字以内で入力してください。`);
+        }
+      }
+    }
+    if (message.length > 5000) setFieldError(messageField, messageError, messages.messageTooLong);
+  }
+  function clearValidity(event) {
+    const field = event.target;
+    if (typeof field.setCustomValidity === 'function') field.setCustomValidity('');
+    if (field.name === 'email' || field.name === 'emailConfirm') setFieldError(emailConfirmation, emailError, '');
+    if (field.name === 'category') updateDetailsVisibility();
+    if (field.name === 'message' || field.name === 'category' || deviceFields.some(([name]) => name === field.name)) {
+      setFieldError(messageField, messageError, '');
+    }
+  }
+  form.addEventListener('input', clearValidity);
+  form.addEventListener('change', clearValidity);
+  form.addEventListener('reset', () => {
+    setFieldError(emailConfirmation, emailError, '');
+    setFieldError(messageField, messageError, '');
+    if (details) { details.hidden = true; details.disabled = true; }
+  });
+  updateDetailsVisibility();
   let token = null, sending = false, sent = false;
   let required = false, challenge = '', widgetId = null, loader = null, locked = false;
   const verification = document.createElement('div');
@@ -133,11 +207,15 @@
   form.addEventListener('submit', async event => {
     event.preventDefault(); if (sending || sent || locked) return;
     if (!token) { await prepare(); return; }
+    setFieldError(emailConfirmation, emailError, '');
+    setFieldError(messageField, messageError, '');
     localizeValidity();
+    const values = new FormData(form);
+    const message = buildMessage(values);
+    validateDetails(values, message);
     if (!form.reportValidity()) return;
     if (required && !challenge) { await prepare(); return; }
-    const values = new FormData(form);
-    const body = {token,name:values.get('name'),email:values.get('email'),category:values.get('category'),message:values.get('message'),website:values.get('website') || '',consent:values.get('consent') === 'on'};
+    const body = {token,name:values.get('name'),email:values.get('email'),category:values.get('category'),message,website:values.get('website') || '',consent:values.get('consent') === 'on'};
     if (required) body.turnstileToken = challenge;
     sending = true; button.disabled = true; button.textContent = messages.sending; status.textContent = '';
     try {
